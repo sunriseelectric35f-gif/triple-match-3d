@@ -48,8 +48,8 @@ jobs:
         run: |
           cd ios
 
-          # Determine scheme
-          SCHEME=$(ls *.xcworkspace | sed 's/.xcworkspace//')
+          # Determine scheme — use -d so ls prints the dir itself, not its contents
+          SCHEME=$(ls -d *.xcworkspace | head -1 | sed 's/.xcworkspace//')
           echo "Scheme: $SCHEME"
 
           # Build archive (CODE_SIGNING_ALLOWED=NO → unsigned)
@@ -67,7 +67,8 @@ jobs:
 
       - name: Package unsigned IPA
         run: |
-          SCHEME=$(ls ios/*.xcworkspace | sed 's|ios/||;s/.xcworkspace//')
+          # -d: list the dir itself, not its contents
+          SCHEME=$(ls -d ios/*.xcworkspace | head -1 | sed 's|ios/||;s/.xcworkspace//')
           ARCHIVE="/tmp/${SCHEME}.xcarchive"
 
           # Export as unsigned
